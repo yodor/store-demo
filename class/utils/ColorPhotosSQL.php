@@ -19,7 +19,7 @@ class ColorPhotosSQL extends SQLSelect
     {
 
         $sql = "CREATE VIEW IF NOT EXISTS $view_name AS ({$this->getSQL()})";
-        $db = DBConnections::Open();
+        $db = DBManager::Open();
         $db->query($sql);
 
     }

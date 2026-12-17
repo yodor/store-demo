@@ -3,3 +3,4 @@ config/mailer.php
 *.before-deploy
 /sparkfront
 /storefront
+.user.ini

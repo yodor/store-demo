@@ -12,5 +12,5 @@ Spark::Set(Config::TIMEZONE, "Europe/Sofia");
 Spark::Set(Config::PHPMAILER_ENABLED, false);
 Spark::Set(Config::MAIL_ACCENT_COLOR, "#8a3b12");
 Spark::Set(Config::DEFAULT_SERVICE_NAME, "Демо Магазин");
-Spark::Set(Config::DEFAULT_SERVICE_EMAIL, "info@store-demo.saturnosoft.org");
+Spark::Set(Config::DEFAULT_SERVICE_EMAIL, "info@saturnosoft.org");
 //manifest: end

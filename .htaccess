@@ -5,8 +5,8 @@
 # PHP settings: servers running PHP as a module (Apache mod_php, LiteSpeed - e.g. Hostinger) read them from here.
 # PHP-FPM / CGI servers ignore these lines and use .user.ini instead (dist/user.ini.dist).
 <IfModule mod_php.c>
-    php_value include_path "/db/wwwroot/export/sparkbox/lib"
-    php_value auto_prepend_file "/db/wwwroot/export/store-demo/sparkboot.php"
+    php_value include_path "/home/u494397679/sparkbox/lib"
+    php_value auto_prepend_file "/home/u494397679/store-demo/sparkboot.php"
 </IfModule>
 
 <IfModule mod_rewrite.c>

@@ -1,0 +1,11 @@
+/*
+ * The css of the site - the site layer: it wins over the core and the store. The theme 'light' gives the
+ * tokens (sparkfront/css/themes/light.css); set the ones this site changes here.
+ */
+@layer site {
+
+:root {
+    /* --theme-accent: #b9b3a3; */
+}
+
+}

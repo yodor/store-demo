@@ -1,28 +1,50 @@
-ExpiresActive On 
-ExpiresDefault "modification" 
-SetEnvIfNoCase Request_URI /storage\.php no-gzip dont-vary
-
-<IfModule mod_deflate.c>
-  # Compress HTML, CSS, JavaScript, Text, XML and fonts
-  AddOutputFilterByType DEFLATE application/javascript
-  AddOutputFilterByType DEFLATE application/rss+xml
-  AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
-  AddOutputFilterByType DEFLATE application/x-font
-  AddOutputFilterByType DEFLATE application/x-font-opentype
-  AddOutputFilterByType DEFLATE application/x-font-otf
-  AddOutputFilterByType DEFLATE application/x-font-truetype
-  AddOutputFilterByType DEFLATE application/x-font-ttf
-  AddOutputFilterByType DEFLATE application/x-javascript
-  AddOutputFilterByType DEFLATE application/xhtml+xml
-  AddOutputFilterByType DEFLATE application/xml
-  AddOutputFilterByType DEFLATE font/opentype
-  AddOutputFilterByType DEFLATE font/otf
-  AddOutputFilterByType DEFLATE font/ttf
-  AddOutputFilterByType DEFLATE image/svg+xml
-  AddOutputFilterByType DEFLATE image/x-icon
-  AddOutputFilterByType DEFLATE text/css
-  AddOutputFilterByType DEFLATE text/html
-  AddOutputFilterByType DEFLATE text/javascript
-  AddOutputFilterByType DEFLATE text/plain
-  AddOutputFilterByType DEFLATE text/xml
+# BEGIN SparkBox
+# The SparkBox part of the site root .htaccess - written by tools/deploy.php from sparkbox/dist/htaccess.dist
+# (lines outside BEGIN / END are the site's own and stay as they are; this block is written again on each deploy)
+#
+# PHP settings: servers running PHP as a module (Apache mod_php, LiteSpeed - e.g. Hostinger) read them from here.
+# PHP-FPM / CGI servers ignore these lines and use .user.ini instead (dist/user.ini.dist).
+<IfModule mod_php.c>
+    php_value include_path "/db/wwwroot/export/sparkbox/lib"
+    php_value auto_prepend_file "/db/wwwroot/export/store-demo/sparkboot.php"
 </IfModule>
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # storage: images and files of beans - /assets/<route> is answered by sparkbox at boot
+    RewriteRule ^assets/(.*)$ sparkboot.php?StorageRequest=1&route=$1 [E=IS_SPARK_ASSET:1,QSA,L]
+
+    # versioned CSS / JS (?v=<file time>, added by HTMLHead): cached for a year, the URL changes with the file
+    RewriteCond %{QUERY_STRING} (^|&)v=
+    RewriteRule \.(css|js)$ - [E=SPARK_VERSIONED:1]
+
+    # the code and configuration folders are not served (the server would run their files directly)
+    RewriteRule ^(class|config)(/|$) - [F,L]
+
+    # the front controller: an address that is not a file or a folder goes to index.php (Module::Route - the
+    # modules of config/routes.php by their folder, anything else the main module); missing static files stay
+    # a plain 404
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !\.(css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$ [NC]
+    RewriteRule ^(.*)$ index.php?path=/$1 [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable" env=SPARK_VERSIONED
+
+    # security headers of every answer:
+    #  - HTTPS only for a year (HSTS - the browser does not try http first; this host only, not its subdomains)
+    #  - the pages are framed only by the site itself (clickjacking)
+    #  - a file is used as its declared type, the address of a page is not sent to other sites (only the origin)
+    #  - a page opened by another site's window can not reach it (COOP) - popups the site opens keep working
+    #    (payment and credit windows)
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+</IfModule>
+# END SparkBox

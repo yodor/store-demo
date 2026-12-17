@@ -14,7 +14,7 @@ return array(
         "DB_ENABLED"                           => true,
         "TRANSLATOR_ENABLED"                   => false,
         "TIMEZONE"                             => "Europe/Sofia",
-        "PHPMAILER_ENABLED"                    => false,
+        "PHPMAILER_ENABLED"                    => true,
         "StoreConfig::ORDER_EMAIL"             => "orders@store-demo.saturnosoft.org",
         "StoreConfig::DEFAULT_CURRENCY"        => "EUR",
         "StoreConfig::DEFAULT_CURRENCY_SYMBOL" => "&euro;",
@@ -102,8 +102,8 @@ return array(
                 ),
                 "photos"      => array("seed/catalog/book-kesten.webp"),
                 "variants"    => array(
-                    "Корица"     => array("Мека", "Твърда"),
-                    "Опаковка" => array("Стандартна", "Подаръчна"),
+                    "Корица"     => array("Мека", "Твърда" => array("price" => 5.00)),
+                    "Опаковка" => array("Стандартна", "Подаръчна" => array("price" => 3.00)),
                 ),
             ),
             array(
@@ -122,7 +122,7 @@ return array(
                 ),
                 "photos"      => array("seed/catalog/book-vlak.webp"),
                 "variants"    => array(
-                    "Корица" => array("Мека", "Твърда"),
+                    "Корица" => array("Мека", "Твърда" => array("price" => 5.00)),
                 ),
             ),
             array(
@@ -197,7 +197,7 @@ return array(
                 "photos"      => array("seed/catalog/book-bonko.webp"),
                 "variants"    => array(
                     "Корица"     => array("Твърда"),
-                    "Опаковка" => array("Стандартна", "Подаръчна"),
+                    "Опаковка" => array("Стандартна", "Подаръчна" => array("price" => 3.00)),
                 ),
             ),
             array(
@@ -217,7 +217,7 @@ return array(
                 ),
                 "photos"      => array("seed/catalog/book-lisica.webp"),
                 "variants"    => array(
-                    "Корица" => array("Мека", "Твърда"),
+                    "Корица" => array("Мека", "Твърда" => array("price" => 5.00)),
                 ),
             ),
             array(
@@ -304,12 +304,12 @@ return array(
                     "Надпис" => array("Без надпис", "С име на гърба"),
                 ),
                 "variants"    => array(
-                    "Размер" => array("S", "M", "L", "XL", "XXL"),
+                    "Размер" => array("S", "M", "L", "XL", "XXL" => array("price" => 2.00)),
                     "Цвят"     => array(
                         0              => "Черен",
                         "Червен" => array("seed/catalog/tee-logo-cherven.webp"),
                     ),
-                    "Надпис" => array("Без надпис", "С име на гърба"),
+                    "Надпис" => array("Без надпис", "С име на гърба" => array("price" => 5.00)),
                 ),
             ),
             array(
@@ -333,7 +333,7 @@ return array(
                 ),
                 "photos"      => array("seed/catalog/hoodie-gora-zelen.webp"),
                 "variants"    => array(
-                    "Размер" => array("M", "L", "XL", "XXL"),
+                    "Размер" => array("M", "L", "XL", "XXL" => array("price" => 2.00)),
                     "Цвят"     => array(
                         0        => "Зелен",
                         "Сив" => array("seed/catalog/hoodie-gora-siv.webp"),
@@ -404,7 +404,7 @@ return array(
                         "Сив"     => array("seed/catalog/beanie-siv.webp"),
                         "Зелен" => array("seed/catalog/beanie-zelen.webp"),
                     ),
-                    "Опаковка" => array("Стандартна", "Подаръчна"),
+                    "Опаковка" => array("Стандартна", "Подаръчна" => array("price" => 3.00)),
                 ),
             ),
             array(
@@ -426,7 +426,7 @@ return array(
                         "Планина" => array("seed/catalog/mug-mountain.webp"),
                         "Луна"       => array("seed/catalog/mug-moon.webp"),
                     ),
-                    "Опаковка" => array("Стандартна", "Подаръчна"),
+                    "Опаковка" => array("Стандартна", "Подаръчна" => array("price" => 3.00)),
                 ),
             ),
             array(
@@ -439,7 +439,7 @@ return array(
                 "features"    => array("160 страници", "Хартия 100 г/м²"),
                 "photos"      => array("seed/catalog/notebook-a5.webp"),
                 "variants"    => array(
-                    "Опаковка" => array("Стандартна", "Подаръчна"),
+                    "Опаковка" => array("Стандартна", "Подаръчна" => array("price" => 3.00)),
                 ),
             ),
             array(
